@@ -1,0 +1,108 @@
+/* Agro Facilita · site (links + serviços). Mesmo visual dos posts: verde, dourado, Montserrat. */
+:root{
+  --verde:#0B2A17; --verde-2:#123821; --verde-3:#174A2B;
+  --ouro:#F2C14E; --ouro-esc:#E0A82E; --dourado:#D4AA4F;
+  --texto:#FFFFFF; --texto-2:#C8D2CB; --linha:rgba(242,193,78,.28);
+  --zap:#25D366; --zap-esc:#1DA851;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',system-ui,-apple-system,sans-serif;background:var(--verde);color:var(--texto);line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.d{color:var(--ouro)}
+
+/* capa com foto */
+.capa{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden}
+.capa .foto{position:absolute;inset:0;background:url('img/capa.jpg') 50% 35%/cover no-repeat}
+.capa .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,42,23,.35) 0%,rgba(11,42,23,.1) 35%,rgba(11,42,23,.85) 78%,var(--verde) 100%)}
+.capa .wrap{position:relative;width:100%;padding-bottom:6px}
+.marca{display:flex;align-items:center;gap:14px}
+.marca .emb{width:84px;height:84px;border-radius:50%;background:rgba(11,42,23,.9);border:2px solid var(--ouro);display:flex;align-items:center;justify-content:center;flex:none}
+.marca .emb img{width:68px}
+.marca h1{font-weight:900;font-size:30px;line-height:.95;letter-spacing:-.02em}
+.marca h1 span{display:block;color:var(--ouro)}
+.marca small{display:block;margin-top:6px;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--texto-2)}
+.frase{margin-top:16px;font-weight:600;font-size:17px;color:#E6ECE8}
+
+/* botões principais */
+.acoes{display:grid;gap:14px;margin-top:24px}
+.btn{display:flex;align-items:center;gap:16px;border-radius:20px;padding:16px 18px;font-weight:800;transition:transform .15s ease,box-shadow .15s ease}
+.btn:active{transform:translateY(2px)}
+.btn .ic{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.btn .ic svg{width:30px;height:30px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn .tx small{display:block;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.btn .tx b{display:block;font-weight:900;font-size:22px;letter-spacing:-.01em;line-height:1.15}
+.btn .seta{margin-left:auto;font-size:22px;opacity:.8}
+.btn.zap{background:var(--zap);color:#073B1C;box-shadow:0 8px 0 var(--zap-esc)}
+.btn.zap .ic{background:#fff}
+.btn.zap .ic svg{stroke:var(--zap-esc)}
+.btn.zap .tx b{font-size:26px}
+.btn.insta{background:var(--ouro);color:var(--verde);box-shadow:0 8px 0 var(--ouro-esc)}
+.btn.insta .ic{background:var(--verde)}
+.btn.insta .ic svg{stroke:var(--ouro)}
+.btn.sec{background:rgba(255,255,255,.05);border:2px solid var(--linha);box-shadow:none}
+.btn.sec .ic{background:rgba(242,193,78,.16)}
+.btn.sec .ic svg{stroke:var(--ouro)}
+.btn.sec .tx b{font-size:18px}
+.btn.sec .tx small{color:var(--ouro)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px)}}
+
+/* rótulo de seção */
+.rot{display:flex;align-items:center;gap:10px;margin:36px 0 12px;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);white-space:nowrap}
+.rot i{flex:1;height:1.5px;background:linear-gradient(90deg,rgba(242,193,78,.6),rgba(242,193,78,0))}
+
+/* contato e endereço */
+.info{border:2px solid var(--linha);border-radius:20px;padding:6px 18px;background:rgba(255,255,255,.04)}
+.info a,.info div.l{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.info > :last-child{border-bottom:0}
+.info svg{width:24px;height:24px;flex:none;stroke:var(--ouro);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.info b{display:block;font-weight:700;font-size:16px;overflow-wrap:normal}
+.info small{display:block;font-weight:500;font-size:14px;color:var(--texto-2);margin-top:2px}
+
+/* serviços */
+.servicos{display:grid;gap:10px}
+.grupo{border:2px solid var(--linha);border-radius:20px;padding:18px;background:rgba(255,255,255,.04)}
+.grupo h3{display:flex;align-items:center;gap:12px;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro);margin-bottom:6px}
+.grupo h3 .i{width:40px;height:40px;border-radius:50%;background:var(--ouro);display:flex;align-items:center;justify-content:center;flex:none}
+.grupo h3 svg{width:22px;height:22px;stroke:var(--verde);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.it{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font-weight:600;font-size:16px}
+.it .ck{width:24px;height:24px;flex:none;border-radius:50%;background:rgba(242,193,78,.18);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.it .ck svg{width:14px;height:14px;stroke:var(--ouro);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.it small{display:block;font-weight:500;font-size:13px;color:var(--texto-2);margin-top:1px}
+.it p{line-height:1.3}
+
+/* chamada final */
+.chamada{margin-top:36px;border-radius:24px;padding:24px 20px;background:linear-gradient(180deg,var(--verde-3),#0F3520);border:2px solid var(--ouro);text-align:center}
+.chamada h2{font-weight:900;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+.chamada p{margin:8px 0 18px;font-weight:500;font-size:15px;color:var(--texto-2)}
+
+.rodape{margin-top:40px;padding:26px 0 40px;border-top:1px solid var(--linha);text-align:center;font-weight:500;font-size:13px;color:var(--texto-2)}
+.rodape b{color:#fff}
+.voltar{display:inline-flex;align-items:center;gap:8px;margin:22px 0 4px;font-weight:700;font-size:14px;color:var(--ouro)}
+
+/* botão flutuante de WhatsApp */
+.flutua{position:fixed;right:16px;bottom:16px;z-index:20;width:62px;height:62px;border-radius:50%;background:var(--zap);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.flutua svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+@media (min-width:700px){
+  .capa{min-height:420px}
+  .marca h1{font-size:36px}
+}
+
+/* ajustes de largura no celular: nada empurra a tela para os lados */
+.acoes > *{min-width:0}
+.btn .tx{min-width:0;flex:1}
+.btn .tx b{overflow-wrap:anywhere}
+.btn.insta .tx b{font-size:19px}
+.btn .seta{flex:none}
+@media (max-width:360px){.btn.zap .tx b{font-size:23px}.btn{gap:12px;padding:14px}.btn .ic{width:48px;height:48px}}
+.btn.zap .tx b,.btn.insta .tx b{white-space:nowrap;overflow-wrap:normal}
+@media (max-width:420px){
+  .btn .seta{display:none}
+  .btn{gap:14px;padding:15px 16px}
+  .btn .ic{width:50px;height:50px}
+  .btn.zap .tx b{font-size:25px}
+  .btn.insta .tx b{font-size:17.5px;letter-spacing:-.02em}
+}
