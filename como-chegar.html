@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como chegar · Agro Facilita</title>
+<meta name="description" content="Rua Primeiro de Maio, nº 150, Vila Cruzeiro do Sul, Itupiranga – PA. A uma quadra do Supermercado Raio do Sol.">
+<meta name="theme-color" content="#0B2A17">
+<meta property="og:title" content="Como chegar · Agro Facilita">
+<meta property="og:description" content="Rua Primeiro de Maio, nº 150 · Vila Cruzeiro do Sul. A uma quadra do Supermercado Raio do Sol.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script src="mapa-dados.js"></script>
+<style>
+.topo{display:flex;align-items:center;justify-content:space-between;padding:22px 0 4px}
+.topo .marca .emb{width:52px;height:52px}
+.topo .marca .emb img{width:42px}
+.topo .marca h1{font-size:20px}
+.voltar{font-weight:700;font-size:14px;color:var(--texto-2);padding:10px 0}
+.cab{margin-top:22px}
+.cab .tag{display:inline-flex;align-items:center;gap:8px;background:var(--dourado);color:var(--verde);font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px 7px 10px;border-radius:3px}
+.cab .tag:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--verde)}
+.cab h2{margin-top:14px;font-weight:800;font-size:32px;line-height:1.06;letter-spacing:-.02em}
+.cab h2 span{color:var(--dourado)}
+.cab p{margin-top:10px;font-weight:600;font-size:16px;color:var(--texto-2)}
+.mapa{position:relative;margin-top:20px;height:clamp(420px,62vh,560px);border-radius:24px;overflow:hidden;border:1.5px solid var(--linha);background:#0A2615;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mapa.arrastando{cursor:grabbing}
+.mapa canvas{display:block;width:100%;height:100%}
+.ctrl{position:absolute;right:12px;top:12px;display:grid;gap:8px}
+.ctrl button{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--linha);background:rgba(11,42,23,.9);color:#fff;font:800 22px/1 Montserrat,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ctrl button svg{width:22px;height:22px;fill:none;stroke:var(--ouro);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ctrl button:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.bussola{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(11,42,23,.9);border:1.5px solid var(--linha)}
+.balao{position:absolute;left:0;top:0;background:#F7F1E3;color:#173322;border-radius:14px;padding:10px 14px;font-weight:800;font-size:14px;line-height:1.25;white-space:nowrap;box-shadow:0 12px 28px rgba(0,0,0,.4);pointer-events:none;opacity:0;transition:opacity .18s ease}
+.balao small{display:block;font-weight:600;font-size:12px;color:#55614F;margin-top:2px}
+.balao:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#F7F1E3}
+.dica{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(11,42,23,.88);border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font-weight:600;font-size:12.5px;color:var(--texto-2);white-space:nowrap;transition:opacity .4s ease}
+.credito{position:absolute;right:10px;bottom:6px;font-size:10px;font-weight:500;color:rgba(243,235,216,.5)}
+.credito a{text-decoration:underline}
+.passos{list-style:none;margin-top:22px;display:grid;gap:12px;counter-reset:p}
+.passos li{display:flex;gap:14px;align-items:flex-start;font-weight:600;font-size:15.5px;color:#E6ECE8;counter-increment:p}
+.passos li:before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:rgba(242,193,78,.16);color:var(--ouro);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.passos b{color:#fff}
+.cartao{margin-top:24px;border-radius:22px;overflow:hidden;background:#F7F1E3;color:#173322}
+.cartao .foto{height:230px;background:url('img/fachada.jpg') 45% 16%/cover no-repeat}
+.cartao .tx{padding:18px 20px 20px}
+.cartao b{display:block;font-weight:800;font-size:18px}
+.cartao span{display:block;font-weight:600;font-size:14px;color:#55614F;margin-top:4px}
+.acoes{margin-top:18px}
+.acoes .btn .tx b{font-size:18px}
+.acoes .btn .ic{width:48px;height:48px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topo">
+    <a class="marca" href="index.html"><div class="emb"><img src="img/emblema.png" alt="Emblema Agro Facilita"></div><div><h1>AGRO <span>FACILITA</span></h1></div></a>
+    <a class="voltar" href="index.html">← Início</a>
+  </div>
+
+  <div class="cab">
+    <span class="tag">Como chegar</span>
+    <h2>A uma quadra do<br><span>Supermercado Raio do Sol.</span></h2>
+    <p>Rua Primeiro de Maio, nº 150 · Vila Cruzeiro do Sul · Itupiranga – PA</p>
+  </div>
+
+  <div class="mapa" id="mapa" aria-label="Mapa interativo com a rota do Supermercado Raio do Sol até a Agro Facilita" role="img">
+    <canvas></canvas>
+    <svg class="bussola" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(45 22 22)"><path d="M22 7l4.5 15h-9z" fill="#D4AA4F"/><path d="M22 37l4.5-15h-9z" fill="rgba(243,235,216,.35)"/></g></svg>
+    <div class="ctrl">
+      <button type="button" id="mais" aria-label="Aproximar">+</button>
+      <button type="button" id="menos" aria-label="Afastar">−</button>
+      <button type="button" id="rota" aria-label="Mostrar a rota de novo"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg></button>
+    </div>
+    <div class="balao" id="balao"></div>
+    <div class="dica" id="dica">Arraste e use dois dedos para dar zoom</div>
+    <div class="credito">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></div>
+  </div>
+
+  <ol class="passos">
+    <li><span>Chegue ao <b>Supermercado Raio do Sol</b>, na esquina da Rua Primeiro de Maio com a Rua da Castanheira.</span></li>
+    <li><span>Suba pela <b>Rua Primeiro de Maio</b>.</span></li>
+    <li><span>Na <b>2ª quadra</b>, no nº 150, é a Agro Facilita.</span></li>
+  </ol>
+
+  <div class="cartao">
+    <div class="foto" role="img" aria-label="Fachada do escritório da Agro Facilita"></div>
+    <div class="tx"><b>Rua Primeiro de Maio, nº 150</b><span>Vila Cruzeiro do Sul · Itupiranga – PA</span></div>
+  </div>
+
+  <div class="acoes">
+    <a class="btn zap" id="gmaps" href="#" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+      <span class="tx"><small>Traçar rota</small><b>Abrir no Google Maps</b></span>
+      <span class="seta">→</span>
+    </a>
+    <a class="btn sec" id="waze" href="#" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 17a8 8 0 1 1 13.5-1.5"/><circle cx="8.5" cy="19" r="1.6"/><circle cx="16" cy="19" r="1.6"/><path d="M10 11h.01M15 11h.01"/></svg></span>
+      <span class="tx"><small>Traçar rota</small><b>Abrir no Waze</b></span>
+      <span class="seta">→</span>
+    </a>
+    <a class="btn sec" href="https://wa.me/5594999792906?text=Ol%C3%A1!%20Estou%20indo%20at%C3%A9%20o%20escrit%C3%B3rio%20da%20Agro%20Facilita." target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.6l1.2-1.2 1.8.9-.5 1.6c-3.6.2-7.2-3.4-7-7l1.6-.5.9 1.8z"/></svg></span>
+      <span class="tx"><small>Ficou com dúvida?</small><b>Chamar no WhatsApp</b></span>
+      <span class="seta">→</span>
+    </a>
+  </div>
+
+  <footer class="rodape">
+    <b>Agro Facilita</b> · Escritório particular de serviços rurais.<br>Não somos órgão público.
+  </footer>
+</main>
+
+<script>
+(()=>{
+const M=window.MAPA,P=M.pontos,G=M.geo.escritorio;
+document.getElementById('gmaps').href=`https://www.google.com/maps/dir/?api=1&destination=${G[0]},${G[1]}`;
+document.getElementById('waze').href=`https://waze.com/ul?ll=${G[0]},${G[1]}&navigate=yes`;
+const box=document.getElementById('mapa'),cv=box.querySelector('canvas'),cx=cv.getContext('2d'),balao=document.getElementById('balao'),dica=document.getElementById('dica');
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k],len=v=>Math.hypot(v[0],v[1]);
+const uNO=(()=>{const v=sub(P.cruz[0],P.esquina),l=len(v);return [v[0]/l,v[1]/l]})(),uSO=[-uNO[1],uNO[0]];
+const rota=P.rota,segL=rota.slice(1).map((p,i)=>len(sub(p,rota[i]))),rotaL=segL.reduce((a,b)=>a+b,0);
+const mid=[(P.raio[0]+P.escritorio[0])/2,(P.raio[1]+P.escritorio[1])/2];
+const emb=new Image();emb.src='img/emblema.png';emb.onload=()=>pedir();
+let w=0,h=0,C={c:mid.slice(),s:2,r:45},t0=performance.now(),sel=null,sujo=true;
+function enquadrar(){C.c=mid.slice();C.s=cl((h-330)/120,0.8,3);const e=tela(P.escritorio),alvo=[w*0.36,180];C.c=mapa([w/2+e[0]-alvo[0],h/2+e[1]-alvo[1]])}
+function tam(){const d=Math.min(2,devicePixelRatio||1);w=box.clientWidth;h=box.clientHeight;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);pedir()}
+const ang=()=>C.r*Math.PI/180;
+function tela(p){const X=(p[0]-C.c[0])*C.s,Y=-(p[1]-C.c[1])*C.s,a=ang();return [w/2+X*Math.cos(a)-Y*Math.sin(a),h/2+X*Math.sin(a)+Y*Math.cos(a)]}
+function mapa(q){const X=q[0]-w/2,Y=q[1]-h/2,a=ang(),dx=X*Math.cos(a)+Y*Math.sin(a),dy=-X*Math.sin(a)+Y*Math.cos(a);return [C.c[0]+dx/C.s,C.c[1]-dy/C.s]}
+function limitar(){C.s=cl(C.s,0.45,9);const v=sub(C.c,P.vila),d=len(v);if(d>750){C.c=add(P.vila,v,750/d)}}
+function zoomEm(q,f){const a=mapa(q);C.s*=f;limitar();const b=mapa(q);C.c=add(C.c,sub(a,b));limitar();pedir()}
+function linha(pts){cx.beginPath();pts.forEach((p,i)=>{const q=tela(p);i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])})}
+function rotulo(txt,pa,pb,alfa){const a=tela(pa),b=tela(pb);let g=Math.atan2(b[1]-a[1],b[0]-a[0]);if(g>Math.PI/2)g-=Math.PI;if(g<-Math.PI/2)g+=Math.PI;
+  cx.save();cx.translate((a[0]+b[0])/2,(a[1]+b[1])/2);cx.rotate(g);cx.font='700 11px Montserrat';cx.letterSpacing='2px';cx.textAlign='center';cx.textBaseline='middle';
+  cx.fillStyle=`rgba(243,235,216,${alfa})`;cx.fillText(txt.toUpperCase(),0,1);cx.restore()}
+function desenhar(agora){
+  const t=(agora-t0)/1000;
+  const g=cx.createRadialGradient(w/2,h/2,40,w/2,h/2,Math.max(w,h));g.addColorStop(0,'#123B22');g.addColorStop(1,'#0A2615');cx.fillStyle=g;cx.fillRect(0,0,w,h);
+  cx.lineCap='round';cx.lineJoin='round';
+  for(const pass of [0,1])for(const r of M.ruas){if((r.k==='pdm')!==(pass===1))continue;cx.strokeStyle=pass?'#49674F':'#2F4F37';cx.lineWidth=Math.max(1.6,r.w*C.s*.92);linha(r.p);cx.stroke()}
+  const cvl=tela(P.vila),R=900*C.s,gb=cx.createRadialGradient(cvl[0],cvl[1],R*.55,cvl[0],cvl[1],R*.98);gb.addColorStop(0,'rgba(10,38,21,0)');gb.addColorStop(1,'rgba(10,38,21,1)');cx.fillStyle=gb;cx.fillRect(0,0,w,h);
+  const aR=cl((C.s-1.2)/0.6);
+  if(aR>0){rotulo('Rua Primeiro de Maio',add(P.esquina,uNO,-48),add(P.esquina,uNO,-125),.62*aR);rotulo('Rua da Castanheira',add(P.esquina,uSO,24),add(P.esquina,uSO,96),.62*aR)}
+  const rp=calmo?1:eIO(cl((t-0.4)/1.8));
+  if(rp>0){let falta=rp*rotaL,pts=[rota[0]],cab=rota[0];
+    for(let i=0;i<segL.length&&falta>0;i++){const k=Math.min(1,falta/segL[i]);cab=add(rota[i],sub(rota[i+1],rota[i]),k);pts.push(cab);falta-=segL[i]}
+    const lw=Math.max(5,4.6*C.s);cx.strokeStyle='rgba(6,24,13,.55)';cx.lineWidth=lw+5;linha(pts);cx.stroke();cx.strokeStyle='#D4AA4F';cx.lineWidth=lw;linha(pts);cx.stroke();
+    if(rp<1){const q=tela(cab);cx.fillStyle='#F7F1E3';cx.beginPath();cx.arc(q[0],q[1],6,0,7);cx.fill();cx.strokeStyle='#D4AA4F';cx.lineWidth=2.5;cx.stroke()}}
+  // Raio do Sol
+  const q=tela(P.raio);cx.fillStyle='rgba(247,241,227,.22)';cx.beginPath();cx.arc(q[0],q[1],15,0,7);cx.fill();cx.fillStyle='#F7F1E3';cx.beginPath();cx.arc(q[0],q[1],7,0,7);cx.fill();
+  if(C.s>0.8){cx.textAlign='left';cx.textBaseline='alphabetic';cx.letterSpacing='1px';cx.font='700 10px Montserrat';cx.fillStyle='rgba(247,241,227,.7)';cx.fillText('SUPERMERCADO',q[0]+22,q[1]-6);
+    cx.font='800 14px Montserrat';cx.fillStyle='#F7F1E3';cx.fillText('RAIO DO SOL',q[0]+22,q[1]+10);
+    cx.letterSpacing='0px';cx.font='600 11px Montserrat';cx.fillStyle='rgba(247,241,227,.6)';cx.fillText('ponto de referência',q[0]+22,q[1]+25)}
+  // escritório
+  const e=tela(P.escritorio);
+  if(!calmo)for(const off of [0,0.9]){const ph=((t+off)%1.8)/1.8;cx.strokeStyle=`rgba(212,170,79,${0.5*(1-ph)})`;cx.lineWidth=2;cx.beginPath();cx.arc(e[0],e[1],6+ph*40,0,7);cx.stroke()}
+  cx.fillStyle='#D4AA4F';cx.beginPath();cx.arc(e[0],e[1],5,0,7);cx.fill();cx.fillRect(e[0]-1.25,e[1]-42,2.5,40);
+  cx.fillStyle='#0B2A17';cx.strokeStyle='#D4AA4F';cx.lineWidth=3;cx.beginPath();cx.arc(e[0],e[1]-68,27,0,7);cx.fill();cx.stroke();
+  if(emb.complete&&emb.naturalWidth){const ew=40,eh=ew*emb.naturalHeight/emb.naturalWidth;cx.drawImage(emb,e[0]-ew/2,e[1]-68-eh/2+1,ew,eh)}
+  // balão
+  if(sel){const p=sel==='esc'?[e[0],e[1]-100]:[q[0],q[1]-18];balao.style.transform=`translate(${p[0]}px,${p[1]}px) translate(-50%,-100%)`}
+  sujo=false;
+}
+function pedir(){sujo=true}
+function laco(a){if(sujo||!calmo)desenhar(a);requestAnimationFrame(laco)}
+function mostrar(qual){sel=qual;balao.innerHTML=qual==='esc'?'Agro Facilita<small>Rua Primeiro de Maio, nº 150</small>':qual==='raio'?'Supermercado Raio do Sol<small>ponto de referência</small>':'';balao.style.opacity=qual?1:0;pedir()}
+// gestos
+const ptr=new Map();let ini=null,movido=0,ultimo=0;
+box.addEventListener('pointerdown',ev=>{box.setPointerCapture(ev.pointerId);ptr.set(ev.pointerId,[ev.offsetX,ev.offsetY]);box.classList.add('arrastando');movido=0;ini=performance.now();dica.style.opacity=0});
+box.addEventListener('pointermove',ev=>{if(!ptr.has(ev.pointerId))return;const novo=[ev.offsetX,ev.offsetY],velho=ptr.get(ev.pointerId);
+  if(ptr.size===1){const a=mapa(velho),b=mapa(novo);C.c=add(C.c,sub(a,b));limitar();movido+=len(sub(novo,velho))}
+  else if(ptr.size===2){const outros=[...ptr.entries()].find(([k])=>k!==ev.pointerId)[1];const d0=len(sub(velho,outros)),d1=len(sub(novo,outros));
+    const m0=[(velho[0]+outros[0])/2,(velho[1]+outros[1])/2],m1=[(novo[0]+outros[0])/2,(novo[1]+outros[1])/2];
+    const a=mapa(m0);C.s*=d1/Math.max(1,d0);limitar();const b=mapa(m1);C.c=add(C.c,sub(a,b));limitar();movido+=99}
+  ptr.set(ev.pointerId,novo);pedir()});
+function fim(ev){if(!ptr.has(ev.pointerId))return;const p=ptr.get(ev.pointerId);ptr.delete(ev.pointerId);if(!ptr.size)box.classList.remove('arrastando');
+  if(movido<6&&performance.now()-ini<350){const e=tela(P.escritorio),r=tela(P.raio);
+    if(len(sub(p,[e[0],e[1]-68]))<34||len(sub(p,e))<16)mostrar('esc');else if(len(sub(p,r))<20)mostrar('raio');else mostrar(null);
+    const agora=performance.now();if(agora-ultimo<300)zoomEm(p,1.8);ultimo=agora}}
+box.addEventListener('pointerup',fim);box.addEventListener('pointercancel',fim);
+box.addEventListener('wheel',ev=>{ev.preventDefault();zoomEm([ev.offsetX,ev.offsetY],Math.exp(-ev.deltaY*0.0018));dica.style.opacity=0},{passive:false});
+document.getElementById('mais').onclick=()=>zoomEm([w/2,h/2],1.5);
+document.getElementById('menos').onclick=()=>zoomEm([w/2,h/2],1/1.5);
+document.getElementById('rota').onclick=()=>{enquadrar();t0=performance.now();mostrar('esc');pedir()};
+addEventListener('resize',tam);
+document.fonts.ready.then(()=>{tam();enquadrar();mostrar('esc');requestAnimationFrame(laco)});
+})();
+</script>
+</body>
+</html>
