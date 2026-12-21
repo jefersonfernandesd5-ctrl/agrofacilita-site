@@ -5,122 +5,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Como chegar · Agro Facilita</title>
 <meta name="description" content="Rua Primeiro de Maio, nº 150, Vila Cruzeiro do Sul, Itupiranga – PA. A uma quadra do Supermercado Raio do Sol. Inauguração em janeiro de 2027.">
-<meta name="theme-color" content="#0B2A17">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:title" content="Como chegar · Agro Facilita">
 <meta property="og:description" content="Rua Primeiro de Maio, nº 150 · Vila Cruzeiro do Sul. A uma quadra do Supermercado Raio do Sol. Inauguração em janeiro de 2027.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://agrofacilita.itupiranga.workers.dev/img/og.jpg">
+<meta property="og:image" content="https://agrofacilita.itupiranga.workers.dev/img/og-claro.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 <script src="mapa-dados.js"></script>
 <style>
-.topo{display:flex;align-items:center;justify-content:space-between;padding:22px 0 4px}
-.topo .marca .emb{width:52px;height:52px}
-.topo .marca .emb img{width:42px}
-.topo .marca h1{font-size:20px}
-.voltar{font-weight:700;font-size:14px;color:var(--texto-2);padding:10px 0}
-.cab{margin-top:22px}
-.cab .tag{display:inline-flex;align-items:center;gap:8px;background:var(--dourado);color:var(--verde);font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px 7px 10px;border-radius:3px}
-.cab .tag:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--verde)}
-.cab h2{margin-top:14px;font-weight:800;font-size:32px;line-height:1.06;letter-spacing:-.02em}
-.cab h2 span{color:var(--dourado)}
-.cab p{margin-top:10px;font-weight:600;font-size:16px;color:var(--texto-2)}
-.cab p.inaug{margin-top:12px;display:inline-block;padding:8px 14px;border-radius:10px;background:rgba(212,170,79,.14);border:1px solid var(--linha);color:#F3EBD8;font-weight:700;font-size:15px;line-height:1.35}
-.mapa{position:relative;margin-top:20px;height:clamp(420px,62vh,560px);border-radius:24px;overflow:hidden;border:1.5px solid var(--linha);background:#0A2615;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.rota{display:grid;gap:36px;padding-top:32px;padding-bottom:72px}
+.inaug{color:var(--tinta)!important;font-weight:600}
+.mapa{position:relative;height:clamp(420px,64vh,620px);border-radius:4px;overflow:hidden;border:1px solid #C9D0C9;background:#E6EAE4;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .mapa.arrastando{cursor:grabbing}
 .mapa canvas{display:block;width:100%;height:100%}
 .ctrl{position:absolute;right:12px;top:12px;display:grid;gap:8px}
-.ctrl button{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--linha);background:rgba(11,42,23,.9);color:#fff;font:800 22px/1 Montserrat,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.ctrl button svg{width:22px;height:22px;fill:none;stroke:var(--ouro);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ctrl button:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
-.bussola{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:50%;background:rgba(11,42,23,.9);border:1.5px solid var(--linha)}
-.balao{position:absolute;left:0;top:0;background:#F7F1E3;color:#173322;border-radius:14px;padding:10px 14px;font-weight:800;font-size:14px;line-height:1.25;white-space:nowrap;box-shadow:0 12px 28px rgba(0,0,0,.4);pointer-events:none;opacity:0;transition:opacity .18s ease}
-.balao small{display:block;font-weight:600;font-size:12px;color:#55614F;margin-top:2px}
-.balao:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#F7F1E3}
-.dica{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(11,42,23,.88);border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font-weight:600;font-size:12.5px;color:var(--texto-2);white-space:nowrap;transition:opacity .4s ease}
-.credito{position:absolute;right:10px;bottom:6px;font-size:11.5px;font-weight:500;color:rgba(243,235,216,.72)}
+.ctrl button{width:46px;height:46px;border-radius:10px;border:1px solid #C9D0C9;background:#fff;color:var(--tinta);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s}
+.ctrl button:hover{border-color:var(--tinta)}
+.bussola{position:absolute;right:12px;top:174px;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid #C9D0C9}
+.balao{position:absolute;left:0;top:0;background:var(--tinta);color:#fff;border-radius:8px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.3;white-space:nowrap;box-shadow:0 10px 24px rgba(23,32,27,.25);pointer-events:none;opacity:0;transition:opacity .18s ease}
+.balao small{display:block;font-weight:500;font-size:13.5px;color:#D3D9D4;margin-top:1px}
+.balao:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--tinta)}
+.dica{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:#fff;border:1px solid #C9D0C9;border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px;color:var(--tinta-2);white-space:nowrap;transition:opacity .4s ease;pointer-events:none}
+.credito{position:absolute;right:10px;bottom:6px;font-size:12.5px;color:var(--tinta-2)}
 .credito a{text-decoration:underline}
-.passos{list-style:none;margin-top:22px;display:grid;gap:12px;counter-reset:p}
-.passos li{display:flex;gap:14px;align-items:flex-start;font-weight:600;font-size:15.5px;color:#E6ECE8;counter-increment:p}
-.passos li:before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:rgba(242,193,78,.16);color:var(--ouro);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
-.passos b{color:#fff}
-.cartao{margin-top:24px;border-radius:22px;overflow:hidden;background:#F7F1E3;color:#173322}
-.cartao .foto{height:230px;background:url('img/fachada.jpg') 45% 16%/cover no-repeat}
-.cartao .tx{padding:18px 20px 20px}
-.cartao b{display:block;font-weight:800;font-size:18px}
-.cartao span{display:block;font-weight:600;font-size:14px;color:#55614F;margin-top:4px}
-.acoes{margin-top:18px}
-.acoes .btn .tx b{font-size:18px}
-.acoes .btn .ic{width:48px;height:48px}
+.passos{list-style:none;counter-reset:p;margin-bottom:28px;border-top:2px solid var(--tinta)}
+.passos li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--linha);counter-increment:p}
+.passos li:before{content:counter(p);flex:none;font-weight:800;font-size:26px;line-height:1.1;color:var(--ouro-texto);width:1em;font-variant-numeric:tabular-nums}
+.passos b{font-weight:700}
+.rota h2{font-size:26px;margin-bottom:16px}
+.rota .bts .bt{flex:1 1 210px;padding:0 12px;font-size:16px;white-space:nowrap}
+.predio{width:100%;height:clamp(260px,46vw,560px);object-fit:cover;object-position:50% 20%}
+@media (min-width:960px){.rota{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start;padding-top:44px;padding-bottom:112px}.mapa{height:620px}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="topo">
-    <a class="marca" href="index.html"><div class="emb"><img src="img/emblema.png" alt="Emblema Agro Facilita"></div><div><h1>AGRO <span>FACILITA</span></h1></div></a>
-    <a class="voltar" href="index.html">← Início</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="index.html"><img src="img/emblema.png" width="360" height="248" alt=""><span>AGRO<span>FACILITA</span></span></a>
+    <nav class="nav" aria-label="Páginas"><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="como-chegar.html" aria-current="page">Como chegar</a></nav>
+    <a class="bt zap" href="https://wa.me/5594999792906?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.6l1.2-1.2 1.8.9-.5 1.6c-3.6.2-7.2-3.4-7-7l1.6-.5.9 1.8z"/></svg>WhatsApp</a>
   </div>
+</header>
+<nav class="abas" aria-label="Páginas do site"><div class="wrap"><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="como-chegar.html" aria-current="page">Como chegar</a></div></nav>
 
-  <div class="cab">
-    <span class="tag">Como chegar</span>
-    <h2>A uma quadra do<br><span>Supermercado Raio do Sol.</span></h2>
+<main>
+  <section class="cabeca" data-abre><div class="wrap">
+    <h1>A uma quadra do Supermercado Raio do Sol.</h1>
     <p>Rua Primeiro de Maio, nº 150 · Vila Cruzeiro do Sul · Itupiranga – PA</p>
-    <p class="inaug">Inauguração em janeiro de 2027. Enquanto não abre, pode continuar conversando com a gente no WhatsApp.</p>
-  </div>
-
-  <div class="mapa" id="mapa" aria-label="Mapa interativo com a rota do Supermercado Raio do Sol até a Agro Facilita" role="img">
-    <canvas></canvas>
-    <svg class="bussola" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(45 22 22)"><path d="M22 7l4.5 15h-9z" fill="#D4AA4F"/><path d="M22 37l4.5-15h-9z" fill="rgba(243,235,216,.35)"/></g></svg>
-    <div class="ctrl">
-      <button type="button" id="mais" aria-label="Aproximar">+</button>
-      <button type="button" id="menos" aria-label="Afastar">−</button>
-      <button type="button" id="rota" aria-label="Mostrar a rota de novo"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg></button>
+    <p class="inaug">Inauguração em janeiro de 2027. Enquanto não abre, continue conversando com a gente no WhatsApp.</p>
+  </div></section>
+  <div class="wrap rota">
+    <div class="mapa" id="mapa" aria-label="Mapa interativo com a rota do Supermercado Raio do Sol até a Agro Facilita" role="img">
+      <canvas></canvas>
+      <svg class="bussola" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(45 22 22)"><path d="M22 7l4.5 15h-9z" fill="#CF8F17"/><path d="M22 37l4.5-15h-9z" fill="#B9C1BA"/></g></svg>
+      <div class="ctrl">
+        <button type="button" id="mais" aria-label="Aproximar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" id="menos" aria-label="Afastar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" id="rota" aria-label="Mostrar a rota de novo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg></button>
+      </div>
+      <div class="balao" id="balao"></div>
+      <div class="dica" id="dica">Arraste para mover o mapa</div>
+      <div class="credito">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></div>
     </div>
-    <div class="balao" id="balao"></div>
-    <div class="dica" id="dica">Arraste e use dois dedos para dar zoom</div>
-    <div class="credito">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></div>
+    <div>
+      <h2>O caminho a partir do supermercado</h2>
+      <ol class="passos">
+        <li><span>Chegue ao <b>Supermercado Raio do Sol</b>, na esquina da Rua Primeiro de Maio com a Rua da Castanheira.</span></li>
+        <li><span>Suba pela <b>Rua Primeiro de Maio</b>.</span></li>
+        <li><span>Na <b>2ª quadra</b>, no nº 150, é a Agro Facilita.</span></li>
+      </ol>
+      <div class="bts"><a class="bt sec" id="gmaps" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Abrir no Google Maps</a><a class="bt sec" id="waze" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 17-7-4-7 4z"/></svg>Abrir no Waze</a><a class="bt zap" href="https://wa.me/5594999792906?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20escrit%C3%B3rio%20da%20Agro%20Facilita." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.6l1.2-1.2 1.8.9-.5 1.6c-3.6.2-7.2-3.4-7-7l1.6-.5.9 1.8z"/></svg>Tirar dúvida no WhatsApp</a></div>
+    </div>
   </div>
-
-  <ol class="passos">
-    <li><span>Chegue ao <b>Supermercado Raio do Sol</b>, na esquina da Rua Primeiro de Maio com a Rua da Castanheira.</span></li>
-    <li><span>Suba pela <b>Rua Primeiro de Maio</b>.</span></li>
-    <li><span>Na <b>2ª quadra</b>, no nº 150, é a Agro Facilita.</span></li>
-  </ol>
-
-  <div class="cartao">
-    <div class="foto" role="img" aria-label="Fachada do escritório da Agro Facilita"></div>
-    <div class="tx"><b>Rua Primeiro de Maio, nº 150</b><span>Vila Cruzeiro do Sul · Itupiranga – PA</span></div>
-  </div>
-
-  <div class="acoes">
-    <a class="btn zap" id="gmaps" href="#" target="_blank" rel="noopener">
-      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-      <span class="tx"><small>Traçar rota</small><b>Abrir no Google Maps</b></span>
-      <span class="seta">→</span>
-    </a>
-    <a class="btn sec" id="waze" href="#" target="_blank" rel="noopener">
-      <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 17a8 8 0 1 1 13.5-1.5"/><circle cx="8.5" cy="19" r="1.6"/><circle cx="16" cy="19" r="1.6"/><path d="M10 11h.01M15 11h.01"/></svg></span>
-      <span class="tx"><small>Traçar rota</small><b>Abrir no Waze</b></span>
-      <span class="seta">→</span>
-    </a>
-    <a class="btn sec" href="https://wa.me/5594999792906?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20escrit%C3%B3rio%20da%20Agro%20Facilita." target="_blank" rel="noopener">
-      <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.6l1.2-1.2 1.8.9-.5 1.6c-3.6.2-7.2-3.4-7-7l1.6-.5.9 1.8z"/></svg></span>
-      <span class="tx"><small>Ficou com dúvida?</small><b>Chamar no WhatsApp</b></span>
-      <span class="seta">→</span>
-    </a>
-  </div>
-
-  <footer class="rodape">
-    <b>Agro Facilita</b> · Escritório particular de serviços rurais.<br>Não somos órgão público.
-  </footer>
+  <img class="predio" src="img/fachada.jpg" width="900" height="1200" loading="lazy" alt="Fachada do escritório da Agro Facilita">
 </main>
-
 <script>
 (()=>{
 const M=window.MAPA,P=M.pontos,G=M.geo.escritorio;
@@ -144,31 +111,32 @@ function limitar(){C.s=cl(C.s,0.45,9);const v=sub(C.c,P.vila),d=len(v);if(d>750)
 function zoomEm(q,f){const a=mapa(q);C.s*=f;limitar();const b=mapa(q);C.c=add(C.c,sub(a,b));limitar();pedir()}
 function linha(pts){cx.beginPath();pts.forEach((p,i)=>{const q=tela(p);i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])})}
 function rotulo(txt,pa,pb,alfa){const a=tela(pa),b=tela(pb);let g=Math.atan2(b[1]-a[1],b[0]-a[0]);if(g>Math.PI/2)g-=Math.PI;if(g<-Math.PI/2)g+=Math.PI;
-  cx.save();cx.translate((a[0]+b[0])/2,(a[1]+b[1])/2);cx.rotate(g);cx.font='700 11px Montserrat';cx.letterSpacing='2px';cx.textAlign='center';cx.textBaseline='middle';
-  cx.fillStyle=`rgba(243,235,216,${alfa})`;cx.fillText(txt.toUpperCase(),0,1);cx.restore()}
+  cx.save();cx.translate((a[0]+b[0])/2,(a[1]+b[1])/2);cx.rotate(g);cx.font='700 12px Montserrat';cx.letterSpacing='.5px';cx.textAlign='center';cx.textBaseline='middle';
+  cx.fillStyle=`rgba(23,32,27,${alfa})`;cx.fillText(txt,0,1);cx.restore()}
 function desenhar(agora){
   const t=(agora-t0)/1000;
-  const g=cx.createRadialGradient(w/2,h/2,40,w/2,h/2,Math.max(w,h));g.addColorStop(0,'#123B22');g.addColorStop(1,'#0A2615');cx.fillStyle=g;cx.fillRect(0,0,w,h);
+  const g=cx.createRadialGradient(w/2,h/2,40,w/2,h/2,Math.max(w,h));g.addColorStop(0,'#F1F3EF');g.addColorStop(1,'#E6EAE4');cx.fillStyle=g;cx.fillRect(0,0,w,h);
   cx.lineCap='round';cx.lineJoin='round';
-  for(const pass of [0,1])for(const r of M.ruas){if((r.k==='pdm')!==(pass===1))continue;cx.strokeStyle=pass?'#49674F':'#2F4F37';cx.lineWidth=Math.max(1.6,r.w*C.s*.92);linha(r.p);cx.stroke()}
-  const cvl=tela(P.vila),R=900*C.s,gb=cx.createRadialGradient(cvl[0],cvl[1],R*.55,cvl[0],cvl[1],R*.98);gb.addColorStop(0,'rgba(10,38,21,0)');gb.addColorStop(1,'rgba(10,38,21,1)');cx.fillStyle=gb;cx.fillRect(0,0,w,h);
+  for(const pass of [0,1])for(const r of M.ruas){if((r.k==='pdm')!==(pass===1))continue;const lr=Math.max(2,r.w*C.s*.92);linha(r.p);cx.strokeStyle='#CBD2CA';cx.lineWidth=lr+2;cx.stroke()}
+  for(const r of M.ruas){cx.strokeStyle='#FFFFFF';cx.lineWidth=Math.max(2,r.w*C.s*.92);linha(r.p);cx.stroke()}
+  const cvl=tela(P.vila),R=900*C.s,gb=cx.createRadialGradient(cvl[0],cvl[1],R*.55,cvl[0],cvl[1],R*.98);gb.addColorStop(0,'rgba(230,234,228,0)');gb.addColorStop(1,'rgba(230,234,228,1)');cx.fillStyle=gb;cx.fillRect(0,0,w,h);
   const aR=cl((C.s-1.2)/0.6);
-  if(aR>0){rotulo('Rua Primeiro de Maio',add(P.esquina,uNO,-48),add(P.esquina,uNO,-125),.62*aR);rotulo('Rua da Castanheira',add(P.esquina,uSO,24),add(P.esquina,uSO,96),.62*aR)}
+  if(aR>0){rotulo('Rua Primeiro de Maio',add(add(P.esquina,uNO,40),uSO,13),add(add(P.esquina,uNO,120),uSO,13),.85*aR);rotulo('Rua da Castanheira',add(P.esquina,uSO,-20),add(P.esquina,uSO,-92),.85*aR)}
   const rp=calmo?1:eIO(cl((t-0.4)/1.8));
   if(rp>0){let falta=rp*rotaL,pts=[rota[0]],cab=rota[0];
     for(let i=0;i<segL.length&&falta>0;i++){const k=Math.min(1,falta/segL[i]);cab=add(rota[i],sub(rota[i+1],rota[i]),k);pts.push(cab);falta-=segL[i]}
-    const lw=Math.max(5,4.6*C.s);cx.strokeStyle='rgba(6,24,13,.55)';cx.lineWidth=lw+5;linha(pts);cx.stroke();cx.strokeStyle='#D4AA4F';cx.lineWidth=lw;linha(pts);cx.stroke();
-    if(rp<1){const q=tela(cab);cx.fillStyle='#F7F1E3';cx.beginPath();cx.arc(q[0],q[1],6,0,7);cx.fill();cx.strokeStyle='#D4AA4F';cx.lineWidth=2.5;cx.stroke()}}
+    const lw=Math.max(5,4.6*C.s);cx.strokeStyle='#FFFFFF';cx.lineWidth=lw+5;linha(pts);cx.stroke();cx.strokeStyle='#CF8F17';cx.lineWidth=lw;linha(pts);cx.stroke();
+    if(rp<1){const q=tela(cab);cx.fillStyle='#FFFFFF';cx.beginPath();cx.arc(q[0],q[1],6,0,7);cx.fill();cx.strokeStyle='#CF8F17';cx.lineWidth=2.5;cx.stroke()}}
   // Raio do Sol
-  const q=tela(P.raio);cx.fillStyle='rgba(247,241,227,.22)';cx.beginPath();cx.arc(q[0],q[1],15,0,7);cx.fill();cx.fillStyle='#F7F1E3';cx.beginPath();cx.arc(q[0],q[1],7,0,7);cx.fill();
-  if(C.s>0.8){cx.textAlign='left';cx.textBaseline='alphabetic';cx.letterSpacing='1px';cx.font='700 10px Montserrat';cx.fillStyle='rgba(247,241,227,.7)';cx.fillText('SUPERMERCADO',q[0]+22,q[1]-6);
-    cx.font='800 14px Montserrat';cx.fillStyle='#F7F1E3';cx.fillText('RAIO DO SOL',q[0]+22,q[1]+10);
-    cx.letterSpacing='0px';cx.font='600 11px Montserrat';cx.fillStyle='rgba(247,241,227,.6)';cx.fillText('ponto de referência',q[0]+22,q[1]+25)}
+  const q=tela(P.raio);cx.fillStyle='rgba(23,32,27,.16)';cx.beginPath();cx.arc(q[0],q[1],15,0,7);cx.fill();cx.fillStyle='#17201B';cx.beginPath();cx.arc(q[0],q[1],7,0,7);cx.fill();
+  if(C.s>0.8){cx.textAlign='left';cx.textBaseline='alphabetic';cx.letterSpacing='0px';cx.font='600 12px Montserrat';cx.fillStyle='#525C56';cx.fillText('Supermercado',q[0]+22,q[1]-6);
+    cx.font='800 15px Montserrat';cx.fillStyle='#17201B';cx.fillText('Raio do Sol',q[0]+22,q[1]+10);
+    cx.letterSpacing='0px';cx.font='500 12px Montserrat';cx.fillStyle='#525C56';cx.fillText('ponto de referência',q[0]+22,q[1]+25)}
   // escritório
   const e=tela(P.escritorio);
-  if(!calmo)for(const off of [0,0.9]){const ph=((t+off)%1.8)/1.8;cx.strokeStyle=`rgba(212,170,79,${0.5*(1-ph)})`;cx.lineWidth=2;cx.beginPath();cx.arc(e[0],e[1],6+ph*40,0,7);cx.stroke()}
-  cx.fillStyle='#D4AA4F';cx.beginPath();cx.arc(e[0],e[1],5,0,7);cx.fill();cx.fillRect(e[0]-1.25,e[1]-42,2.5,40);
-  cx.fillStyle='#0B2A17';cx.strokeStyle='#D4AA4F';cx.lineWidth=3;cx.beginPath();cx.arc(e[0],e[1]-68,27,0,7);cx.fill();cx.stroke();
+  if(!calmo)for(const off of [0,0.9]){const ph=((t+off)%1.8)/1.8;cx.strokeStyle=`rgba(207,143,23,${0.6*(1-ph)})`;cx.lineWidth=2;cx.beginPath();cx.arc(e[0],e[1],6+ph*40,0,7);cx.stroke()}
+  cx.fillStyle='#12492A';cx.beginPath();cx.arc(e[0],e[1],5,0,7);cx.fill();cx.fillRect(e[0]-1.25,e[1]-42,2.5,40);
+  cx.fillStyle='#FFFFFF';cx.strokeStyle='#12492A';cx.lineWidth=3;cx.beginPath();cx.arc(e[0],e[1]-68,27,0,7);cx.fill();cx.stroke();
   if(emb.complete&&emb.naturalWidth){const ew=40,eh=ew*emb.naturalHeight/emb.naturalWidth;cx.drawImage(emb,e[0]-ew/2,e[1]-68-eh/2+1,ew,eh)}
   // balão
   if(sel){const p=sel==='esc'?[e[0],e[1]-100]:[q[0],q[1]-18];balao.style.transform=`translate(${p[0]}px,${p[1]}px) translate(-50%,-100%)`}
@@ -191,12 +159,26 @@ function fim(ev){if(!ptr.has(ev.pointerId))return;const p=ptr.get(ev.pointerId);
     if(len(sub(p,[e[0],e[1]-68]))<34||len(sub(p,e))<16)mostrar('esc');else if(len(sub(p,r))<20)mostrar('raio');else mostrar(null);
     const agora=performance.now();if(agora-ultimo<300)zoomEm(p,1.8);ultimo=agora}}
 box.addEventListener('pointerup',fim);box.addEventListener('pointercancel',fim);
-box.addEventListener('wheel',ev=>{ev.preventDefault();zoomEm([ev.offsetX,ev.offsetY],Math.exp(-ev.deltaY*0.0018));dica.style.opacity=0},{passive:false});
+if(matchMedia('(pointer:coarse)').matches)dica.textContent='Use dois dedos para mover e dar zoom';
+// a rolagem da página passa livre; zoom com Ctrl/Cmd + rolagem, pinça ou botões
+box.addEventListener('wheel',ev=>{if(!ev.ctrlKey&&!ev.metaKey)return;ev.preventDefault();zoomEm([ev.offsetX,ev.offsetY],Math.exp(-ev.deltaY*0.0018));dica.style.opacity=0},{passive:false});
 document.getElementById('mais').onclick=()=>zoomEm([w/2,h/2],1.5);
 document.getElementById('menos').onclick=()=>zoomEm([w/2,h/2],1/1.5);
 document.getElementById('rota').onclick=()=>{enquadrar();t0=performance.now();mostrar('esc');pedir()};
 addEventListener('resize',tam);
 document.fonts.ready.then(()=>{tam();enquadrar();mostrar('esc');requestAnimationFrame(laco)});
+})();
+</script>
+<footer class="fecho">
+  <div class="wrap">
+    <h2>Diga do que você precisa. A gente resolve com você.</h2>
+    <div class="bts"><a class="bt zap" href="https://wa.me/5594999792906?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20escrit%C3%B3rio%20da%20Agro%20Facilita." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.6l1.2-1.2 1.8.9-.5 1.6c-3.6.2-7.2-3.4-7-7l1.6-.5.9 1.8z"/></svg>(94) 99979-2906</a><a class="bt sec" href="https://www.instagram.com/agrofacilita.itupiranga/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>@agrofacilita.itupiranga</a></div>
+    <div class="pe"><span>Agro Facilita · Escritório particular de serviços rurais. Não somos órgão público.</span><span>Rua Primeiro de Maio, nº 150 · Itupiranga – PA</span></div>
+  </div>
+</footer>
+<a class="flutua" href="https://wa.me/5594999792906?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8 19z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.6l1.2-1.2 1.8.9-.5 1.6c-3.6.2-7.2-3.4-7-7l1.6-.5.9 1.8z"/></svg></a>
+<script>
+(()=>{const f=document.querySelector('.flutua'),a=document.querySelector('[data-abre]');if(a&&f&&'IntersectionObserver' in window){f.classList.add('some');let v=[1,0];const o=new IntersectionObserver(es=>{es.forEach(e=>v[e.target===a?0:1]=e.isIntersecting);f.classList.toggle('some',!!(v[0]||v[1]))});o.observe(a);o.observe(document.querySelector('.fecho .bts'))}
 })();
 </script>
 </body>
