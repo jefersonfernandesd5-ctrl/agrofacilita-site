@@ -81,5 +81,6 @@
 (()=>{const f=document.querySelector('.flutua'),a=document.querySelector('[data-abre]');if(a&&f&&'IntersectionObserver' in window){f.classList.add('some');let v=[1,0];const o=new IntersectionObserver(es=>{es.forEach(e=>v[e.target===a?0:1]=e.isIntersecting);f.classList.toggle('some',!!(v[0]||v[1]))});o.observe(a);o.observe(document.querySelector('.fecho .bts'))}
 })();
 </script>
+<script src="origem.js"></script>
 </body>
 </html>

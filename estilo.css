@@ -159,3 +159,5 @@ p{text-wrap:pretty}
 .grupo h2.g .i{color:var(--ouro-texto);width:28px;height:28px}
 @media (min-width:760px){.grupo h2.g{align-items:flex-start;padding-top:14px;align-self:start;position:sticky;top:96px}}
 @media (min-width:960px){.flutua.pilula{left:75%}}
+/* celular estreito: a logo e o botão do WhatsApp cabem lado a lado */
+@media (max-width:359px){.topo .wrap{gap:10px}.marca{gap:8px;font-size:15px}.marca img{width:46px}.topo .bt{padding:0 11px;gap:7px;font-size:14px}.zapao{gap:12px}.zapao b{font-size:23px}}
